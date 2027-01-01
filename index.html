@@ -51,151 +51,50 @@
 </script>
 <!-- SEO-END -->
 <link rel="stylesheet" href="style.css">
-<style>
-  #hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0 3rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-bg-text {
-    position: absolute;
-    bottom: -0.05em;
-    right: -0.02em;
-    font-family: 'Shippori Mincho', serif;
-    font-size: clamp(8rem, 20vw, 22rem);
-    font-weight: 600;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(124,111,160,0.07);
-    pointer-events: none;
-    line-height: 1;
-    user-select: none;
-  }
-  .hero-eyebrow {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.35em;
-    color: var(--accent);
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    animation: fadeUp 1s 0.2s forwards;
-  }
-  .hero-name {
-    font-family: 'Shippori Mincho', serif;
-    font-size: clamp(3.5rem, 8vw, 7rem);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: 0.08em;
-    color: #ece9f5;
-    opacity: 0;
-    animation: fadeUp 1s 0.4s forwards;
-  }
-  .hero-name-reading {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.3em;
-    color: var(--text3);
-    margin-top: 0.4rem;
-    opacity: 0;
-    animation: fadeUp 1s 0.55s forwards;
-  }
-  .hero-catch {
-    margin-top: 2.5rem;
-    font-size: clamp(0.9rem, 2vw, 1.15rem);
-    color: var(--text2);
-    font-weight: 300;
-    letter-spacing: 0.06em;
-    max-width: 34em;
-    border-left: 2px solid var(--accent);
-    padding-left: 1.2rem;
-    opacity: 0;
-    animation: fadeUp 1s 0.7s forwards;
-  }
-  .hero-scroll {
-    position: absolute;
-    bottom: 2.5rem;
-    left: 3rem;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    color: var(--text3);
-    opacity: 0;
-    animation: fadeIn 1s 1.4s forwards;
-  }
-  .hero-scroll::before {
-    content: '';
-    display: block;
-    width: 40px;
-    height: 1px;
-    background: var(--text3);
-  }
-  .hero-nav-links {
-    display: flex;
-    gap: 1.5rem;
-    margin-top: 3rem;
-    opacity: 0;
-    animation: fadeUp 1s 1s forwards;
-  }
-  .hero-nav-link {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    color: var(--text2);
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--border2);
-    border-radius: 1px;
-    transition: color 0.3s, border-color 0.3s;
-  }
-  .hero-nav-link:hover { color: var(--accent2); border-color: var(--border); }
-  @media (max-width: 768px) {
-    #hero { padding: 0 1.5rem; }
-    .hero-nav-links { flex-wrap: wrap; gap: 0.8rem; }
-  }
-</style>
 </head>
 <body>
 
-<nav>
+<nav aria-label="メインメニュー">
   <a href="index.html" class="nav-logo">人生依存</a>
   <ul class="nav-links">
-    <li><a href="about.html">ABOUT</a></li>
-    <li><a href="works.html">WORKS</a></li>
-    <li><a href="profile.html">PROFILE</a></li>
-    <li><a href="contact.html">CONTACT</a></li>
+    <li><a href="about.html">はじめに</a></li>
+    <li><a href="works.html">作品</a></li>
+    <li><a href="profile.html">作者</a></li>
+    <li><a href="contact.html">連絡先</a></li>
   </ul>
 </nav>
 
 <section id="hero">
-  <div class="hero-bg-text">依存</div>
-  <p class="hero-eyebrow">NOVELIST PORTFOLIO</p>
-  <h1 class="hero-name">人生依存</h1>
-  <p class="hero-name-reading">じんせいいぞん</p>
-  <p class="hero-catch">彼ら彼女らは確かにあなたの風景に</p>
-  <div class="hero-nav-links">
-    <a href="about.html" class="hero-nav-link">ABOUT</a>
-    <a href="works.html" class="hero-nav-link">WORKS</a>
-    <a href="profile.html" class="hero-nav-link">PROFILE</a>
-    <a href="contact.html" class="hero-nav-link">CONTACT</a>
+  <div class="hero-paper">
+    <div class="hero-sheet sheet">
+      <div class="manuscript">
+        <div class="hero-name">
+          <h1>人生依存</h1>
+          <p class="hero-reading"><span>じん</span><span>せい</span><span>い</span><span>ぞん</span></p>
+        </div>
+        <p class="hero-catch">彼ら彼女らは確かにあなたの風景に</p>
+      </div>
+      <div class="hero-fold" aria-hidden="true"></div>
+      <div class="manuscript hero-left">
+        <div class="hero-guide">
+          <h2>はじめての方へ</h2>
+          <p><a href="https://ncode.syosetu.com/n5536fu/" target="_blank" rel="noopener">小説家・人生依存の代表作「雨上がりの宝物」を読む</a></p>
+        </div>
+        <ul class="hero-toc">
+          <li><a href="about.html">一　人生依存とは</a></li>
+          <li><a href="works.html">二　作品一覧</a></li>
+          <li><a href="profile.html">三　作者について</a></li>
+          <li><a href="contact.html">四　リンク・お問い合わせ</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sheet-maker" aria-hidden="true">人生依存用箋　二十字二十行</p>
   </div>
-  <div class="hero-scroll">scroll</div>
 </section>
-
-<hr class="divider">
 
 <section id="news">
   <div class="section-inner">
-    <div class="first-guide">
-      <h2 class="first-guide-title">はじめての方へ</h2>
-      <a href="https://ncode.syosetu.com/n5536fu/" target="_blank" rel="noopener" class="first-guide-link">小説家・人生依存の代表作「雨上がりの宝物」を読む →</a>
-    </div>
-    <p class="section-label">NEWS</p>
+    <div>
     <h2 class="section-title">新着</h2>
     <!-- NEWS-START -->
     <ul class="news-list">
@@ -205,12 +104,12 @@
     </ul>
     <!-- NEWS-END -->
     <a href="works.html" class="work-link news-more">作品一覧 →</a>
+    </div>
   </div>
 </section>
 
 <footer>
   <p>© 人生依存 All rights reserved.</p>
-  <p>Built with GitHub Pages</p>
 </footer>
 
 
