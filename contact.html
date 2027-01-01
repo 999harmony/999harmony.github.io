@@ -75,8 +75,8 @@
   <div class="section-inner">
     <div class="contact-link-area">
       <div class="contact-links">
-        <a href="mailto:rikurai0715@outlook.jp" class="contact-link">
-          <span>Email</span>
+        <a href="#form" class="contact-link">
+          <span>お問い合わせフォーム</span>
         </a>
         <a href="https://twitter.com/999harmony" target="_blank" rel="noopener" class="contact-link">
           <span>X（旧Twitter）</span>
@@ -100,8 +100,7 @@
       </div>
     </div>
 
-    <!-- FORM.id を設定したら hidden を外し、上の Email を #form へのリンクに変える -->
-    <div id="form" class="contact-form-area" hidden>
+    <div id="form" class="contact-form-area">
       <h2 class="section-title">お問い合わせフォーム</h2>
       <form id="contact-form" class="contact-form" novalidate>
         <div class="form-field">
@@ -145,13 +144,13 @@
 <!-- CONTACT FORM -->
 <script>
 (function() {
-  // Googleフォームの接続情報（初期設定スクリプトの実行結果を入れる）
+  // Googleフォームの接続情報（公開フォームのIDと各質問の番号）
   var FORM = {
-    id: "",
-    name: "",
-    email: "",
-    type: "",
-    message: ""
+    id: "1FAIpQLSdrHSSuWjMvqPKRx4_q7myaDVB7sbysSJpjaAxpQAVPjrQsxQ",
+    name: "969209048",
+    email: "1570159573",
+    type: "1658971056",
+    message: "710415557"
   };
 
   var form = document.getElementById("contact-form");
