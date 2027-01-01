@@ -39,10 +39,7 @@
       "@type": "Person",
       "@id": "https://999harmony.github.io/#author",
       "name": "人生依存",
-      "alternateName": "じんせいいぞん",
-      "jobTitle": "小説家",
       "url": "https://999harmony.github.io/",
-      "description": "純文学、ライト文芸、大衆小説を主なフィールドとする小説家。",
       "sameAs": [
         "https://twitter.com/999harmony",
         "https://www.instagram.com/999_harmony",
@@ -144,10 +141,10 @@ reveals.forEach(el => observer.observe(el));
   <span class="share-copied" id="share-copied">copied!</span>
   <div class="share-menu" id="share-menu">
     <button class="share-btn" id="copy-btn">🔗 URLをコピー</button>
-    <a class="share-btn" id="x-btn" href="#" target="_blank" rel="noopener">𝕏 Xでシェア</a>
+    <a class="share-btn" id="x-btn" href="#" target="_blank" rel="noopener">Xでシェア</a>
     <a class="share-btn" id="line-btn" href="#" target="_blank" rel="noopener">💬 LINEでシェア</a>
   </div>
-  <button class="share-toggle" id="share-toggle" aria-label="シェア">⤴</button>
+  <button class="share-toggle" id="share-toggle" aria-label="シェア" aria-expanded="false">⤴</button>
 </div>
 
 <script>
@@ -164,7 +161,7 @@ reveals.forEach(el => observer.observe(el));
   xBtn.href = "https://twitter.com/intent/tweet?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
   lineBtn.href = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(url);
 
-  toggle.addEventListener("click", function() { menu.classList.toggle("open"); });
+  toggle.addEventListener("click", function() { toggle.setAttribute("aria-expanded", menu.classList.toggle("open")); });
 
   copyBtn.addEventListener("click", function() {
     navigator.clipboard.writeText(url).then(function() {
@@ -174,7 +171,9 @@ reveals.forEach(el => observer.observe(el));
   });
 
   document.addEventListener("click", function(e) {
-    if (!e.target.closest(".share-fab")) menu.classList.remove("open");
+    if (e.target.closest(".share-fab")) return;
+    menu.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
   });
 })();
 </script>

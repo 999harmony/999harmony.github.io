@@ -48,6 +48,26 @@ def narou_news(data):
                "url": f"https://ncode.syosetu.com/{work['ncode'].lower()}/"}
 
 
+def manual_news(path):
+    """書式に誤りのある項目は警告して飛ばし、ほかの新着の更新は続ける。"""
+    try:
+        entries = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        print(f"::warning::news.json を読めません: {error}")
+        return
+    for entry in entries:
+        try:
+            year, month, day = map(int, re.split(r"[-/.]", entry["date"]))
+            item = {"date": datetime(year, month, day).strftime("%Y-%m-%d")}
+            item.update({key: entry[key] for key in ("site", "text", "url")})
+            if not item["url"].startswith("https://"):
+                raise ValueError("url は https:// で始めてください")
+        except (KeyError, TypeError, ValueError, AttributeError) as error:
+            print(f"::warning::news.json の項目を飛ばしました ({error!r}): {entry}")
+            continue
+        yield item
+
+
 def render(items):
     lines = ['    <ul class="news-list">']
     for item in items:
@@ -75,12 +95,11 @@ def replace_once(path, pattern, text):
 
 
 def main():
-    manual = json.loads((ROOT / "news.json").read_text(encoding="utf-8"))
     data = fetch()
     if len(data) < 2:
         raise SystemExit("作品が0件でした。新着は変更しません")
-    items = sorted([*manual, *narou_news(data)], key=lambda i: i["date"], reverse=True)
-    if replace_once(ROOT / "index.html", r"(<!-- NEWS-START -->\n).*?(\n *<!-- NEWS-END -->)",
+    items = sorted([*manual_news(ROOT / "news.json"), *narou_news(data)], key=lambda i: i["date"], reverse=True)
+    if replace_once(ROOT / "index.html", r"(<!-- NEWS-START -->\r?\n).*?(\r?\n *<!-- NEWS-END -->)",
                     render(items[:LIMIT])):
         today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
         replace_once(ROOT / "sitemap.xml",

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- SEO-START -->
 <title>人生依存（じんせいいぞん）| 小説家ポートフォリオ</title>
-<meta name="description" content="人生依存（じんせいいぞん）の小説ポートフォリオサイト。ジャンル分けしにくい純文学・文学フリマ同人小説を執筆。代表作「雨上がりの宝物」ほか。">
+<meta name="description" content="人生依存（じんせいいぞん）の小説ポートフォリオサイト。ジャンル分けしにくい純文学・ライト文芸・大衆小説を執筆。代表作「雨上がりの宝物」ほか。">
 <link rel="canonical" href="https://999harmony.github.io/">
 <meta property="og:site_name" content="人生依存">
 <meta property="og:locale" content="ja_JP">
@@ -26,7 +26,6 @@
       "alternateName": "じんせいいぞん",
       "jobTitle": "小説家",
       "url": "https://999harmony.github.io/",
-      "description": "純文学、ライト文芸、大衆小説を主なフィールドとする小説家。",
       "sameAs": [
         "https://twitter.com/999harmony",
         "https://www.instagram.com/999_harmony",
@@ -147,7 +146,7 @@
     font-family: 'Space Mono', monospace;
     font-size: 0.7rem;
     letter-spacing: 0.2em;
-    color: var(--text3);
+    color: var(--text2);
     text-decoration: none;
     padding: 0.5rem 1rem;
     border: 1px solid var(--border2);
@@ -192,6 +191,10 @@
 
 <section id="news">
   <div class="section-inner">
+    <div class="first-guide">
+      <h2 class="first-guide-title">はじめての方へ</h2>
+      <a href="https://ncode.syosetu.com/n5536fu/" target="_blank" rel="noopener" class="first-guide-link">小説家・人生依存の代表作「雨上がりの宝物」を読む →</a>
+    </div>
     <p class="section-label">NEWS</p>
     <h2 class="section-title">新着</h2>
     <!-- NEWS-START -->
@@ -201,6 +204,7 @@
       <li><a href="https://ncode.syosetu.com/n0876du/" target="_blank" rel="noopener" class="news-item"><time datetime="2025-12-31">2025.12.31</time><span class="badge">小説家になろう</span><span class="news-text">「最後の夢」第60話を公開しました</span></a></li>
     </ul>
     <!-- NEWS-END -->
+    <a href="works.html" class="work-link news-more">作品一覧 →</a>
   </div>
 </section>
 
@@ -215,10 +219,10 @@
   <span class="share-copied" id="share-copied">copied!</span>
   <div class="share-menu" id="share-menu">
     <button class="share-btn" id="copy-btn">🔗 URLをコピー</button>
-    <a class="share-btn" id="x-btn" href="#" target="_blank" rel="noopener">𝕏 Xでシェア</a>
+    <a class="share-btn" id="x-btn" href="#" target="_blank" rel="noopener">Xでシェア</a>
     <a class="share-btn" id="line-btn" href="#" target="_blank" rel="noopener">💬 LINEでシェア</a>
   </div>
-  <button class="share-toggle" id="share-toggle" aria-label="シェア">⤴</button>
+  <button class="share-toggle" id="share-toggle" aria-label="シェア" aria-expanded="false">⤴</button>
 </div>
 
 <script>
@@ -235,7 +239,7 @@
   xBtn.href = "https://twitter.com/intent/tweet?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
   lineBtn.href = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(url);
 
-  toggle.addEventListener("click", function() { menu.classList.toggle("open"); });
+  toggle.addEventListener("click", function() { toggle.setAttribute("aria-expanded", menu.classList.toggle("open")); });
 
   copyBtn.addEventListener("click", function() {
     navigator.clipboard.writeText(url).then(function() {
@@ -245,7 +249,9 @@
   });
 
   document.addEventListener("click", function(e) {
-    if (!e.target.closest(".share-fab")) menu.classList.remove("open");
+    if (e.target.closest(".share-fab")) return;
+    menu.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
   });
 })();
 </script>

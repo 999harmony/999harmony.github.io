@@ -33,4 +33,8 @@ jobs:
           git commit -am "新着を自動更新"
           git push
           # 自動実行からのpushでは公開処理が始まらないことがあるため、明示的に依頼する
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for i in 1 2 3; do
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" && exit 0
+            sleep 10
+          done
+          exit 1

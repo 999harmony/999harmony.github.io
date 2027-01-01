@@ -31,7 +31,7 @@
             "@type": "ListItem",
             "position": 1,
             "item": {
-              "@type": "Book",
+              "@type": "CreativeWork",
               "name": "雨上がりの宝物",
               "author": {
                 "@id": "https://999harmony.github.io/#author"
@@ -44,24 +44,20 @@
             "@type": "ListItem",
             "position": 2,
             "item": {
-              "@type": "Book",
+              "@type": "CreativeWork",
               "name": "楽園の姿を知らない",
               "author": {
                 "@id": "https://999harmony.github.io/#author"
               },
               "inLanguage": "ja",
-              "url": "https://ncode.syosetu.com/n1674ga/",
-              "sameAs": [
-                "https://www.melonbooks.co.jp/detail/detail.php?product_id=3325894",
-                "https://www.melonbooks.co.jp/detail/detail.php?product_id=3349179"
-              ]
+              "url": "https://ncode.syosetu.com/n1674ga/"
             }
           },
           {
             "@type": "ListItem",
             "position": 3,
             "item": {
-              "@type": "Book",
+              "@type": "CreativeWork",
               "name": "幸せのあり方",
               "author": {
                 "@id": "https://999harmony.github.io/#author"
@@ -74,7 +70,7 @@
             "@type": "ListItem",
             "position": 4,
             "item": {
-              "@type": "Book",
+              "@type": "CreativeWork",
               "name": "最後の夢",
               "author": {
                 "@id": "https://999harmony.github.io/#author"
@@ -87,7 +83,7 @@
             "@type": "ListItem",
             "position": 5,
             "item": {
-              "@type": "Book",
+              "@type": "CreativeWork",
               "name": "世界再編と犠牲の勇者譚",
               "author": {
                 "@id": "https://999harmony.github.io/#author"
@@ -100,7 +96,7 @@
             "@type": "ListItem",
             "position": 6,
             "item": {
-              "@type": "Book",
+              "@type": "CreativeWork",
               "name": "ありふれた恋の物語",
               "author": {
                 "@id": "https://999harmony.github.io/#author"
@@ -113,7 +109,7 @@
             "@type": "ListItem",
             "position": 7,
             "item": {
-              "@type": "Book",
+              "@type": "CreativeWork",
               "name": "46万7千2百時間の平等的人生",
               "author": {
                 "@id": "https://999harmony.github.io/#author"
@@ -126,7 +122,7 @@
             "@type": "ListItem",
             "position": 8,
             "item": {
-              "@type": "Book",
+              "@type": "CreativeWork",
               "name": "タイトル未定",
               "author": {
                 "@id": "https://999harmony.github.io/#author"
@@ -139,7 +135,7 @@
             "@type": "ListItem",
             "position": 9,
             "item": {
-              "@type": "Book",
+              "@type": "CreativeWork",
               "name": "世界はありふれた物語たちで出来ている",
               "author": {
                 "@id": "https://999harmony.github.io/#author"
@@ -165,10 +161,7 @@
       "@type": "Person",
       "@id": "https://999harmony.github.io/#author",
       "name": "人生依存",
-      "alternateName": "じんせいいぞん",
-      "jobTitle": "小説家",
       "url": "https://999harmony.github.io/",
-      "description": "純文学、ライト文芸、大衆小説を主なフィールドとする小説家。",
       "sameAs": [
         "https://twitter.com/999harmony",
         "https://www.instagram.com/999_harmony",
@@ -362,10 +355,10 @@ reveals.forEach(el => observer.observe(el));
   <span class="share-copied" id="share-copied">copied!</span>
   <div class="share-menu" id="share-menu">
     <button class="share-btn" id="copy-btn">🔗 URLをコピー</button>
-    <a class="share-btn" id="x-btn" href="#" target="_blank" rel="noopener">𝕏 Xでシェア</a>
+    <a class="share-btn" id="x-btn" href="#" target="_blank" rel="noopener">Xでシェア</a>
     <a class="share-btn" id="line-btn" href="#" target="_blank" rel="noopener">💬 LINEでシェア</a>
   </div>
-  <button class="share-toggle" id="share-toggle" aria-label="シェア">⤴</button>
+  <button class="share-toggle" id="share-toggle" aria-label="シェア" aria-expanded="false">⤴</button>
 </div>
 
 <script>
@@ -382,7 +375,7 @@ reveals.forEach(el => observer.observe(el));
   xBtn.href = "https://twitter.com/intent/tweet?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
   lineBtn.href = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(url);
 
-  toggle.addEventListener("click", function() { menu.classList.toggle("open"); });
+  toggle.addEventListener("click", function() { toggle.setAttribute("aria-expanded", menu.classList.toggle("open")); });
 
   copyBtn.addEventListener("click", function() {
     navigator.clipboard.writeText(url).then(function() {
@@ -392,7 +385,9 @@ reveals.forEach(el => observer.observe(el));
   });
 
   document.addEventListener("click", function(e) {
-    if (!e.target.closest(".share-fab")) menu.classList.remove("open");
+    if (e.target.closest(".share-fab")) return;
+    menu.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
   });
 })();
 </script>

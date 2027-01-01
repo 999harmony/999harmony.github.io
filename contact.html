@@ -39,10 +39,7 @@
       "@type": "Person",
       "@id": "https://999harmony.github.io/#author",
       "name": "人生依存",
-      "alternateName": "じんせいいぞん",
-      "jobTitle": "小説家",
       "url": "https://999harmony.github.io/",
-      "description": "純文学、ライト文芸、大衆小説を主なフィールドとする小説家。",
       "sameAs": [
         "https://twitter.com/999harmony",
         "https://www.instagram.com/999_harmony",
@@ -82,7 +79,7 @@
   <div class="section-inner">
     <div class="contact-link-area reveal">
       <div class="contact-links">
-        <a href="#contact-form" class="contact-link">
+        <a href="#form" class="contact-link">
           <span class="contact-link-icon">✉</span>
           <span>お問い合わせフォーム</span>
         </a>
@@ -111,7 +108,7 @@
       </div>
     </div>
 
-    <div class="contact-form-area reveal">
+    <div id="form" class="contact-form-area reveal">
       <h2 class="section-title">お問い合わせフォーム</h2>
       <form id="contact-form" class="contact-form" novalidate>
         <div class="form-field">
@@ -139,7 +136,7 @@
           <label for="cf-website">この欄は空のままにしてください</label>
           <input type="text" id="cf-website" tabindex="-1" autocomplete="off">
         </div>
-        <p class="form-note">ご入力いただいた内容は、お問い合わせの確認とご返信のためだけに使います。送信にはGoogleフォームを利用しています。</p>
+        <p class="form-note">ご入力いただいた内容は、お問い合わせの確認とご返信のためだけに使います。送信と保存にはGoogleのサービスを利用し、法令に基づく場合を除いて第三者には提供しません。内容の確認・訂正・削除のご希望も、このフォームからご連絡ください。</p>
         <button type="submit" class="form-submit" id="cf-submit">送信する</button>
         <p class="form-status" id="cf-status" role="status"></p>
       </form>
@@ -190,6 +187,7 @@ reveals.forEach(el => observer.observe(el));
 
   form.addEventListener("submit", function(e) {
     e.preventDefault();
+    if (button.getAttribute("aria-disabled") === "true") return;
     ["name", "email", "message"].forEach(function(key) {
       field(key).removeAttribute("aria-invalid");
       field(key).value = field(key).value.trim();
@@ -206,7 +204,7 @@ reveals.forEach(el => observer.observe(el));
       data.append("entry." + FORM[key], field(key).value);
     });
 
-    button.disabled = true;
+    button.setAttribute("aria-disabled", "true");
     show("送信しています…");
     // Google側の応答は読み取れないため、検知できるのは通信エラーのみ
     fetch("https://docs.google.com/forms/d/e/" + FORM.id + "/formResponse", {
@@ -219,7 +217,7 @@ reveals.forEach(el => observer.observe(el));
     }).catch(function() {
       show("送信できませんでした。時間をおいて再度お試しいただくか、XのDMからご連絡ください。", true);
     }).then(function() {
-      button.disabled = false;
+      button.removeAttribute("aria-disabled");
     });
   });
 })();
@@ -230,10 +228,10 @@ reveals.forEach(el => observer.observe(el));
   <span class="share-copied" id="share-copied">copied!</span>
   <div class="share-menu" id="share-menu">
     <button class="share-btn" id="copy-btn">🔗 URLをコピー</button>
-    <a class="share-btn" id="x-btn" href="#" target="_blank" rel="noopener">𝕏 Xでシェア</a>
+    <a class="share-btn" id="x-btn" href="#" target="_blank" rel="noopener">Xでシェア</a>
     <a class="share-btn" id="line-btn" href="#" target="_blank" rel="noopener">💬 LINEでシェア</a>
   </div>
-  <button class="share-toggle" id="share-toggle" aria-label="シェア">⤴</button>
+  <button class="share-toggle" id="share-toggle" aria-label="シェア" aria-expanded="false">⤴</button>
 </div>
 
 <script>
@@ -250,7 +248,7 @@ reveals.forEach(el => observer.observe(el));
   xBtn.href = "https://twitter.com/intent/tweet?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
   lineBtn.href = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(url);
 
-  toggle.addEventListener("click", function() { menu.classList.toggle("open"); });
+  toggle.addEventListener("click", function() { toggle.setAttribute("aria-expanded", menu.classList.toggle("open")); });
 
   copyBtn.addEventListener("click", function() {
     navigator.clipboard.writeText(url).then(function() {
@@ -260,7 +258,9 @@ reveals.forEach(el => observer.observe(el));
   });
 
   document.addEventListener("click", function(e) {
-    if (!e.target.closest(".share-fab")) menu.classList.remove("open");
+    if (e.target.closest(".share-fab")) return;
+    menu.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
   });
 })();
 </script>
