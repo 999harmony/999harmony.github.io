@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- SEO-START -->
+<!-- 最初の日記を載せたら noindex を外し、sitemap.xml と llms.txt にも追加する -->
+<meta name="robots" content="noindex">
+<title>日記 | 小説家・人生依存</title>
+<meta name="description" content="小説家・人生依存の日記。">
+<link rel="canonical" href="https://999harmony.github.io/diary.html">
+<meta property="og:site_name" content="人生依存">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:title" content="日記 | 小説家・人生依存">
+<meta property="og:description" content="小説家・人生依存の日記。">
+<meta property="og:url" content="https://999harmony.github.io/diary.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@999harmony">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "author": {
+        "@id": "https://999harmony.github.io/#author"
+      },
+      "@id": "https://999harmony.github.io/diary.html",
+      "url": "https://999harmony.github.io/diary.html",
+      "name": "日記 | 小説家・人生依存",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://999harmony.github.io/#website",
+        "name": "人生依存",
+        "url": "https://999harmony.github.io/"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://999harmony.github.io/#author",
+      "name": "人生依存",
+      "url": "https://999harmony.github.io/",
+      "sameAs": [
+        "https://twitter.com/999harmony",
+        "https://www.instagram.com/999_harmony",
+        "https://mypage.syosetu.com/mypage/profile/userid/946989/",
+        "https://kakuyomu.jp/users/999harmony",
+        "https://www.melonbooks.co.jp/circle/index.php?circle_id=134625",
+        "https://life-dependence.booth.pm/"
+      ]
+    }
+  ]
+}
+</script>
+<!-- SEO-END -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav aria-label="メインメニュー">
+  <a href="index.html" class="nav-logo">人生依存</a>
+  <ul class="nav-links">
+    <li><a href="about.html">作者</a></li>
+    <li><a href="works.html">作品</a></li>
+    <li><a href="diary.html" class="active">日記</a></li>
+    <li><a href="contact.html">連絡先</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <h1 class="page-title">日記</h1>
+</div>
+
+<section>
+  <div class="section-inner">
+    <div>
+      <div class="manuscript sheet sheet-wide">
+        <p>日記は、<br>これから少しずつ更新していきます。</p>
+      </div>
+      <p class="sheet-maker" aria-hidden="true">人生依存用箋</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 人生依存 All rights reserved.</p>
+</footer>
+
+
+<!-- SHARE FAB -->
+<div class="share-fab">
+  <span class="share-copied" id="share-copied">copied!</span>
+  <div class="share-menu" id="share-menu">
+    <button class="share-btn" id="copy-btn">🔗 URLをコピー</button>
+    <a class="share-btn" id="x-btn" href="#" target="_blank" rel="noopener">Xでシェア</a>
+    <a class="share-btn" id="line-btn" href="#" target="_blank" rel="noopener">💬 LINEでシェア</a>
+  </div>
+  <button class="share-toggle" id="share-toggle" aria-label="シェア" aria-expanded="false">⤴</button>
+</div>
+
+<script>
+(function() {
+  var toggle = document.getElementById("share-toggle");
+  var menu = document.getElementById("share-menu");
+  var copyBtn = document.getElementById("copy-btn");
+  var xBtn = document.getElementById("x-btn");
+  var lineBtn = document.getElementById("line-btn");
+  var copied = document.getElementById("share-copied");
+  var url = "https://999harmony.github.io/";
+  var text = "人生依存｜小説家ポートフォリオ";
+
+  xBtn.href = "https://twitter.com/intent/tweet?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
+  lineBtn.href = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(url);
+
+  toggle.addEventListener("click", function() { toggle.setAttribute("aria-expanded", menu.classList.toggle("open")); });
+
+  copyBtn.addEventListener("click", function() {
+    navigator.clipboard.writeText(url).then(function() {
+      copied.classList.add("show");
+      setTimeout(function() { copied.classList.remove("show"); }, 2000);
+    });
+  });
+
+  document.addEventListener("click", function(e) {
+    if (e.target.closest(".share-fab")) return;
+    menu.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  });
+})();
+</script>
+</body>
+</html>
