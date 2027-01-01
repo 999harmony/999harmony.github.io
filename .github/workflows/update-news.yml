@@ -27,10 +27,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet && exit 0
+          git add -A
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "新着を自動更新"
+          git commit -m "新着を自動更新"
           git push
           # 自動実行からのpushでは公開処理が始まらないことがあるため、明示的に依頼する
           for i in 1 2 3; do

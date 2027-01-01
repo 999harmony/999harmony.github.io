@@ -1,7 +1,9 @@
 """トップページの「新着」を更新する。
 
-小説家になろうの公式APIから作品の最新投稿日を取得し、news.json の手動のお知らせと
-合わせて新しい順に並べ、index.html の NEWS-START / NEWS-END の間を書き換える。
+小説家になろうが公開している作者別の更新情報（Atomフィード）から自作品の更新を読み、
+news.json の手動のお知らせと合わせて新しい順に並べ、index.html の NEWS-START /
+NEWS-END の間を書き換える。フィードから古い更新が消えても表示を保てるよう、
+作品ごとの最新の更新を news-auto.json に控える（自動で書き換わるので編集しない）。
 
 news.json の書き方（なろう以外のお知らせ用）:
 [{"date": "2027-01-31", "site": "カクヨム", "text": "「作品名」を公開しました", "url": "https://..."}]
@@ -12,40 +14,48 @@ import re
 import sys
 import time
 import urllib.request
+import xml.etree.ElementTree as ElementTree
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-API = ("https://api.syosetu.com/novelapi/api/"
-       "?out=json&lim=100&of=t-n-gf-gl-nt-ga&userid=946989")
+FEED = "https://api.syosetu.com/writernovel/946989.Atom"
+ATOM = "{http://www.w3.org/2005/Atom}"
 LIMIT = 3
 
 
 def fetch():
-    request = urllib.request.Request(API, headers={"User-Agent": "news-updater/1.0"})
+    request = urllib.request.Request(FEED, headers={"User-Agent": "news-updater/1.0"})
     for attempt in range(3):
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
-                return json.load(response)
-        except (OSError, ValueError) as error:
+                return ElementTree.fromstring(response.read())
+        except (OSError, ElementTree.ParseError) as error:
             print(f"取得失敗 ({attempt + 1}/3): {error}", file=sys.stderr)
             if attempt == 2:
                 raise
             time.sleep(5)
 
 
-def narou_news(data):
-    # 先頭の要素は件数なので除く
-    for work in data[1:]:
-        title = work["title"]
-        kind = work.get("noveltype", work.get("novel_type"))
-        if kind == 2:
-            date, text = work["general_firstup"], f"短編「{title}」を公開しました"
+def narou_news(feed):
+    """作品ごとに最新の更新を1件だけ返す。"""
+    latest = {}
+    for entry in feed.iter(ATOM + "entry"):
+        raw = entry.findtext(ATOM + "title", "")
+        url = entry.find(ATOM + "link").get("href")
+        # 例: 連載作品[作品名-エピソード名](エピソード17)
+        serial = re.fullmatch(r"連載作品\[(.*?)-(.*)\]\(エピソード(\d+)\)", raw)
+        if serial:
+            text = f"「{serial[1]}」第{serial[3]}話「{serial[2]}」を公開しました"
         else:
-            date = work["general_lastup"]
-            text = f"「{title}」第{work['general_all_no']}話を公開しました"
-        yield {"date": date[:10], "site": "小説家になろう", "text": text,
-               "url": f"https://ncode.syosetu.com/{work['ncode'].lower()}/"}
+            single = re.fullmatch(r"[^\[]*作品\[(.*)\]", raw)
+            text = f"「{single[1] if single else raw}」を公開しました"
+        item = {"date": entry.findtext(ATOM + "published", "")[:10],
+                "site": "小説家になろう", "text": text, "url": url}
+        work = re.search(r"/(n\w+)/", url)[1]
+        if work not in latest or item["date"] > latest[work]["date"]:
+            latest[work] = item
+    return latest
 
 
 def manual_news(path):
@@ -95,10 +105,12 @@ def replace_once(path, pattern, text):
 
 
 def main():
-    data = fetch()
-    if len(data) < 2:
-        raise SystemExit("作品が0件でした。新着は変更しません")
-    items = sorted([*manual_news(ROOT / "news.json"), *narou_news(data)], key=lambda i: i["date"], reverse=True)
+    store = ROOT / "news-auto.json"
+    auto = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
+    auto.update(narou_news(fetch()))
+    store.write_text(json.dumps(auto, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+                     encoding="utf-8")
+    items = sorted([*manual_news(ROOT / "news.json"), *auto.values()], key=lambda i: i["date"], reverse=True)
     if replace_once(ROOT / "index.html", r"(<!-- NEWS-START -->\r?\n).*?(\r?\n *<!-- NEWS-END -->)",
                     render(items[:LIMIT])):
         today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
