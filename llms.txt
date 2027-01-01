@@ -8,7 +8,7 @@
 - [人生依存とは](https://999harmony.github.io/about.html): 作風と活動の概要
 - [作品一覧](https://999harmony.github.io/works.html): 長編・短編・同人誌と掲載先
 - [プロフィール](https://999harmony.github.io/profile.html): 影響を受けた作家、好きなもの、作者のことば
-- [リンク・お問い合わせ](https://999harmony.github.io/contact.html): 問い合わせフォームと各サービスへのリンク
+- [リンク・お問い合わせ](https://999harmony.github.io/contact.html): お問い合わせ先と各サービスへのリンク
 
 ## 長編小説
 
