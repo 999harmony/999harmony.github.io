@@ -3,8 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="人生依存へのお問い合わせ・各種リンク。Twitter、Instagram、小説家になろう、カクヨム、メロンブックス、BOOTH。">
-<title>CONTACT | 人生依存</title>
+<!-- SEO-START -->
+<title>リンク・お問い合わせ | 小説家・人生依存</title>
+<meta name="description" content="小説家・人生依存へのお問い合わせフォームと各種リンク。X（旧Twitter）、Instagram、小説家になろう、カクヨム、メロンブックス、BOOTH。">
+<link rel="canonical" href="https://999harmony.github.io/contact.html">
+<meta property="og:site_name" content="人生依存">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:title" content="リンク・お問い合わせ | 小説家・人生依存">
+<meta property="og:description" content="小説家・人生依存へのお問い合わせフォームと各種リンク。X（旧Twitter）、Instagram、小説家になろう、カクヨム、メロンブックス、BOOTH。">
+<meta property="og:url" content="https://999harmony.github.io/contact.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@999harmony">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "about": {
+        "@id": "https://999harmony.github.io/#author"
+      },
+      "@id": "https://999harmony.github.io/contact.html",
+      "url": "https://999harmony.github.io/contact.html",
+      "name": "リンク・お問い合わせ | 小説家・人生依存",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://999harmony.github.io/#website",
+        "name": "人生依存",
+        "url": "https://999harmony.github.io/"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://999harmony.github.io/#author",
+      "name": "人生依存",
+      "alternateName": "じんせいいぞん",
+      "jobTitle": "小説家",
+      "url": "https://999harmony.github.io/",
+      "description": "純文学、ライト文芸、大衆小説を主なフィールドとする小説家。",
+      "sameAs": [
+        "https://twitter.com/999harmony",
+        "https://www.instagram.com/999_harmony",
+        "https://mypage.syosetu.com/mypage/profile/userid/946989/",
+        "https://kakuyomu.jp/users/999harmony",
+        "https://www.melonbooks.co.jp/circle/index.php?circle_id=134625",
+        "https://life-dependence.booth.pm/"
+      ]
+    }
+  ]
+}
+</script>
+<!-- SEO-END -->
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,9 +82,9 @@
   <div class="section-inner">
     <div class="contact-link-area reveal">
       <div class="contact-links">
-        <a href="mailto:rikurai0715@outlook.jp" class="contact-link">
+        <a href="#contact-form" class="contact-link">
           <span class="contact-link-icon">✉</span>
-          <span>Email</span>
+          <span>お問い合わせフォーム</span>
         </a>
         <a href="https://twitter.com/999harmony" target="_blank" rel="noopener" class="contact-link">
           <span>X（旧Twitter）</span>
@@ -59,6 +110,40 @@
         </a>
       </div>
     </div>
+
+    <div class="contact-form-area reveal">
+      <h2 class="section-title">お問い合わせフォーム</h2>
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="form-field">
+          <label for="cf-name">お名前（ペンネーム可）<span class="form-required">必須</span></label>
+          <input type="text" id="cf-name" maxlength="100" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="cf-email">メールアドレス（返信をご希望の方のみ）</label>
+          <input type="email" id="cf-email" maxlength="254" autocomplete="email">
+        </div>
+        <div class="form-field">
+          <label for="cf-type">ご用件</label>
+          <select id="cf-type">
+            <option>作品の感想</option>
+            <option>お仕事・寄稿のご依頼</option>
+            <option>同人誌について</option>
+            <option>その他</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="cf-message">内容<span class="form-required">必須</span></label>
+          <textarea id="cf-message" rows="7" maxlength="3000" required></textarea>
+        </div>
+        <div class="form-trap" aria-hidden="true">
+          <label for="cf-website">この欄は空のままにしてください</label>
+          <input type="text" id="cf-website" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="form-note">ご入力いただいた内容は、お問い合わせの確認とご返信のためだけに使います。送信にはGoogleフォームを利用しています。</p>
+        <button type="submit" class="form-submit" id="cf-submit">送信する</button>
+        <p class="form-status" id="cf-status" role="status"></p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -73,6 +158,71 @@ const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
 }, { threshold: 0.12 });
 reveals.forEach(el => observer.observe(el));
+</script>
+
+<!-- CONTACT FORM -->
+<script>
+(function() {
+  // Googleフォームの接続情報（初期設定スクリプトの実行結果を入れる）
+  var FORM = {
+    id: "",
+    name: "",
+    email: "",
+    type: "",
+    message: ""
+  };
+
+  var form = document.getElementById("contact-form");
+  var button = document.getElementById("cf-submit");
+  var status = document.getElementById("cf-status");
+  function field(key) { return document.getElementById("cf-" + key); }
+
+  function show(text, isError) {
+    status.textContent = text;
+    status.classList.toggle("error", !!isError);
+  }
+
+  function invalid(key, text) {
+    field(key).setAttribute("aria-invalid", "true");
+    field(key).focus();
+    show(text, true);
+  }
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    ["name", "email", "message"].forEach(function(key) {
+      field(key).removeAttribute("aria-invalid");
+      field(key).value = field(key).value.trim();
+    });
+
+    if (!field("name").value) return invalid("name", "お名前を入力してください。");
+    if (!field("email").checkValidity()) return invalid("email", "メールアドレスの形式をご確認ください。");
+    if (!field("message").value) return invalid("message", "内容を入力してください。");
+    if (field("website").value) return; // 自動投稿よけ
+    if (!FORM.id) return show("フォームは現在準備中です。XのDMからご連絡ください。", true);
+
+    var data = new URLSearchParams();
+    ["name", "email", "type", "message"].forEach(function(key) {
+      data.append("entry." + FORM[key], field(key).value);
+    });
+
+    button.disabled = true;
+    show("送信しています…");
+    // Google側の応答は読み取れないため、検知できるのは通信エラーのみ
+    fetch("https://docs.google.com/forms/d/e/" + FORM.id + "/formResponse", {
+      method: "POST",
+      mode: "no-cors",
+      body: data
+    }).then(function() {
+      form.reset();
+      show("送信しました。ありがとうございます。");
+    }).catch(function() {
+      show("送信できませんでした。時間をおいて再度お試しいただくか、XのDMからご連絡ください。", true);
+    }).then(function() {
+      button.disabled = false;
+    });
+  });
+})();
 </script>
 
 <!-- SHARE FAB -->

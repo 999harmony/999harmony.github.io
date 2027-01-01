@@ -1,0 +1,36 @@
+name: 新着の更新
+
+on:
+  schedule:
+    - cron: "23 21 * * *" # 毎朝6時23分（日本時間）
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [news.json]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: update-news
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 .github/scripts/update_news.py
+      - name: 変更があれば公開
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "新着を自動更新"
+          git push
+          # 自動実行からのpushでは公開処理が始まらないことがあるため、明示的に依頼する
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
